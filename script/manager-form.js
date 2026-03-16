@@ -1,6 +1,4 @@
-const contacts=[
-
-];
+import {addContact,render} from './db.js'
 const el={
     form:document.getElementsByTagName('form')[0],
 }
@@ -14,11 +12,9 @@ el.form.addEventListener('submit',(ev)=>{
     const name=el.form.elements.newName.value;
     const phone=el.form.elements.phon.value;
     if (name!=""&&phone!=""){
-        const newPerson={
-            name:name,
-            phone:phone,
-        }
-        contacts.push(newPerson);
+        addContact(name,phone);
+        const oldContacts=document.getElementById('contacts');
+        oldContacts.replaceWith(render());   
         el.form.reset();
     }
 })
