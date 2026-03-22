@@ -1,6 +1,4 @@
-const contacts = [
-
-];
+const contacts = JSON.parse(localStorage.arrContacts)||[];
 const addContact = (name, tel) => {
     const newPerson = {
         name: name,
@@ -8,13 +6,13 @@ const addContact = (name, tel) => {
         id: Date.now(),
     }
     contacts.push(newPerson);
+    localStorage.arrContacts=JSON.stringify(contacts);
 }
 const render=()=>{
     const container=document.createElement('div');
-
+        container.id = 'contacts';
     for (const person of contacts) {
         let div=document.createElement('div');
-        container.id = 'contacts';
         const name=document.createElement('p');
         name.textContent=person.name;
         const tel=document.createElement('p');
@@ -32,7 +30,19 @@ const render=()=>{
         select.append(op1,op2,op3);
         div.append(name,tel,select);
         container.append(div);
+        select.addEventListener('change',(ev)=>{
+            updateCategory(person.id,ev.target.value)
+        })
     }
     return container;
+}
+const updateCategory=(id,category)=>{
+    for (const element of contacts) {
+        if (element.id===id){
+            element.category=category;
+            break;
+        }
+    }
+    localStorage.arrContacts=JSON.stringify(contacts);
 }
 export {addContact,render};
