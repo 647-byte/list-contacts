@@ -1,4 +1,4 @@
-const contacts = JSON.parse(localStorage.arrContacts)||[];
+let contacts = JSON.parse(localStorage.getItem('arrContacts'))||[];
 const addContact = (name, tel) => {
     const newPerson = {
         name: name,
@@ -33,6 +33,9 @@ const render=()=>{
         select.addEventListener('change',(ev)=>{
             updateCategory(person.id,ev.target.value)
         })
+        div.addEventListener('dblclick',()=>{
+            location.href=`/conatact-detailes.html?name=${person.name}&phone=${person.phone}`;
+        })
     }
     return container;
 }
@@ -45,4 +48,8 @@ const updateCategory=(id,category)=>{
     }
     localStorage.arrContacts=JSON.stringify(contacts);
 }
-export {addContact,render};
+const del=()=>{
+    contacts=[];
+    localStorage.removeItem('arrContacts');
+}
+export {addContact,render,del};

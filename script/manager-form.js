@@ -1,6 +1,10 @@
-import {addContact,render} from './db.js'
+import {addContact,render,del} from './db.js'
 const el={
     form:document.getElementsByTagName('form')[0],
+    btnPrint:document.getElementById('print'),
+    btnDelet:document.getElementById('delet'),
+    btnClose:document.getElementById('close'),
+    contactsDiv: document.getElementById('contacts'),
 }
 el.form.elements.phon.addEventListener('keypress',(ev)=>{
     const ch=ev.key;
@@ -18,3 +22,16 @@ el.form.addEventListener('submit',(ev)=>{
         el.form.reset();
     }
 })
+el.btnPrint.onclick=(ev)=>{
+    ev.preventDefault();
+    window.print();
+}
+el.btnDelet.onclick=(ev)=>{
+    ev.preventDefault();
+    del();
+    document.getElementById('contacts').replaceWith(render());
+}
+el.btnClose.onclick=(ev)=>{
+    ev.preventDefault();
+    window.close();
+}
