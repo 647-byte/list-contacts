@@ -1,0 +1,67 @@
+/* הגדרות כלליות */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    direction: rtl;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+/* כרטיס הפירוט */
+div {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border-top: 6px solid #4a90e2; /* פס צבע עליון */
+}
+
+/* עיצוב הטקסט בתוך הכרטיס */
+span {
+    display: block;
+    font-size: 1.2rem;
+    color: #444;
+}
+
+#name {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #2c3e50;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+#phone {
+    font-family: 'Courier New', Courier, monospace; /* פונט שמתאים למספרים */
+    letter-spacing: 1px;
+    color: #7f8c8d;
+}
+
+/* כפתור חזרה (אופציונלי - מומלץ להוסיף ב-HTML) */
+.back-btn {
+    margin-top: 20px;
+    text-decoration: none;
+    color: #4a90e2;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.back-btn:hover {
+    color: #357abd;
+}
